@@ -1,8 +1,8 @@
 {
  "format": 1,
- "build": 1798756826,
+ "build": 1798756919,
  "needs": 1,
- "at": "cb38a509d978d796d3ba347f17e3d8fd7487a936",
+ "at": "a561a2da3e0ce2e874e6509101b6ee2e54899863",
  "files": {
   "art/dawn.webp": [
    71716,
@@ -29,8 +29,8 @@
    "ea7edb849175f0ee7de3ac9c6fdd1263bd6803a8877f89bf6d3cef3c7225c999"
   ],
   "play/game.js": [
-   5158022,
-   "e50a7d4d66374b5687219f8d6374432751fee0b09f1c871cc7745977298991cc"
+   5165622,
+   "ab3caae099bc63ec99d103e4faebc06ce9d1d96f978f0679be63fb9f19263f11"
   ],
   "play/helper.js": [
    835,
@@ -52,6 +52,10 @@
    23232,
    "1254fd14d895c9d875f3bc03f5a9603f1f1c0ecc60ae687edebf31ae64aee7e0"
   ],
+  "snd/aim_shard.mp3": [
+   14016,
+   "7c866620078517f19fa7eb73553cfddc6c84ad812e8ea9f4989901b93d67c12e"
+  ],
   "snd/alarm.mp3": [
    22848,
    "7ece4096fb6ebf545b25e2612566e5d1641e1c51b6caebc954e22f86cf5d0fdb"
@@ -63,6 +67,54 @@
   "snd/ask.mp3": [
    15552,
    "113d0eba42501d24f074a0b998e68177ddf9561e15a49008145089c32a70eb1b"
+  ],
+  "snd/beast_chatter_l.mp3": [
+   19584,
+   "95cdbc3a5ce926956c4e86ed2658719a5e6e923bfe7f3d2cef02dbbb735c6eb1"
+  ],
+  "snd/beast_chatter_m.mp3": [
+   22656,
+   "c2cb4d481329037f9d67cd67a264b603d8092fae74882d68c6e76c7eb21bfd9c"
+  ],
+  "snd/beast_chatter_s.mp3": [
+   4608,
+   "ecc766ccfb00989d12fecb641b5783a773c54bf0526f0f9204aa1262da3db224"
+  ],
+  "snd/beast_growl_l.mp3": [
+   13440,
+   "2cfc77fd6a2452cfcf7161191531efff98cb7b55e8fed8d05a4582d30eaadbdb"
+  ],
+  "snd/beast_growl_m.mp3": [
+   24192,
+   "31a77975abc5f6884abc262e1278741cc3fd5562887ab8aacb5715f3ea3b2761"
+  ],
+  "snd/beast_growl_s.mp3": [
+   10368,
+   "d624129fc5e76446014ba9a1983bccdd1632b0ea049d0cef19dc6245c9c6c5e7"
+  ],
+  "snd/beast_sing_l.mp3": [
+   37632,
+   "4946a30e80c642f5117deb5375f5422054d37bf35b3afe75fa21107acdf391ff"
+  ],
+  "snd/beast_sing_m.mp3": [
+   33408,
+   "05455e8f6379295490dface0e15cc7b780fea09ee68270c2d11204786f09033d"
+  ],
+  "snd/beast_sing_s.mp3": [
+   8256,
+   "c85143d77423690d727af5a353137ae43dbcf5a964ef10f7a83875f336d33dbb"
+  ],
+  "snd/beast_yip_l.mp3": [
+   17088,
+   "33195e52da1345f51518954a66c0c64c3e7c044c402bdc569907fdfdad49f3f2"
+  ],
+  "snd/beast_yip_m.mp3": [
+   10176,
+   "518d957dace7700b5e52c3fbe2c31c3a41651b5d2e1070da6d5ed061bdb64ae7"
+  ],
+  "snd/beast_yip_s.mp3": [
+   10560,
+   "9bcbccc4832f5b5eb2e7ad6d89e3842efbdda00ca9b94c4af88c487350b2e929"
   ],
   "snd/bird.mp3": [
    8448,
@@ -111,6 +163,10 @@
   "snd/breath.mp3": [
    33024,
    "d47c06606368c0d63a4e86c517669c658b8ee6acdc3bdfbf43d72791b3118fc2"
+  ],
+  "snd/bubble_blow.mp3": [
+   24000,
+   "87388912d6646694798d800827e5ed8441d81d7ee4a4132291a3d3d632f8dd80"
   ],
   "snd/bubble_pop.mp3": [
    6336,
@@ -164,6 +220,10 @@
    11328,
    "4e8df84f1dfe6f9ae5017aba45f2d6146a7bc3bb21e4f2f8b9c75c0ecbbefd79"
   ],
+  "snd/clock_tick.mp3": [
+   6912,
+   "bdfcde2d61d71d9c65c71c978e0db86618c34426a347b946d641492da1f803c7"
+  ],
   "snd/coin.mp3": [
    10176,
    "5bbe2ba7ab30268c98c59fb1005573666aad21db5747ae0914f426459173b999"
@@ -212,6 +272,10 @@
    8064,
    "b73cd43acbcb53ee695cd7132d37a52178c45f0416c124c96713c65efa795a1c"
   ],
+  "snd/debris_thud.mp3": [
+   3648,
+   "29ab9db3b946c76499cdee516cfe3da48359042604bf324e6f404286a65e2ab9"
+  ],
   "snd/dice.mp3": [
    5568,
    "5178aa2c15c1864bd2e198abad2efa4bf287acf4b1e1e630a9e0f343674ee421"
@@ -247,6 +311,10 @@
   "snd/drop.mp3": [
    4800,
    "96c151fb0115569703921bb07aa81de8793cc4aef2b548fe83bbfca74d61fc88"
+  ],
+  "snd/ears_ring.mp3": [
+   42624,
+   "19cedcd82aa838e0f808c137fb661030b429131bfdeac17053b3adb40cce5d1d"
   ],
   "snd/eat.mp3": [
    12672,
@@ -288,6 +356,22 @@
    39552,
    "31f7ca0770ce67521fec6fc2b7e623091cbf58467588e4278533d047ba619fba"
   ],
+  "snd/folk_a.mp3": [
+   13824,
+   "26d0942e105b1426df203d09bb2799a13d5a8826d9a1a16f9671278199e0d069"
+  ],
+  "snd/folk_b.mp3": [
+   27072,
+   "b15f449aa1f0140e9a2cfff329516ea2642032ee192a683c284e7c5346bfdeba"
+  ],
+  "snd/folk_c.mp3": [
+   14976,
+   "857391877e53acabb34345aeddcaa1530a0e902e17cb3b7eee7b57ba56b6be4b"
+  ],
+  "snd/folk_d.mp3": [
+   30528,
+   "51149a3ca1ad9919ed7bd352b90842e65ee5fc6f9e7fce2d09fa0211459eabee"
+  ],
   "snd/fork.mp3": [
    7104,
    "f28f0384d19770f09b8767b68492b6e4452f5170ad6144388e12fe662e396f0d"
@@ -304,6 +388,30 @@
    45120,
    "931066ad797523f849761cc9b76ad685dd4b842df63a257d582dbe9932d13b12"
   ],
+  "snd/giant_heart.mp3": [
+   7104,
+   "6cdd096f6b978f64a24057eaa359570478e7491198061280af988fa4f32a3881"
+  ],
+  "snd/giant_hello.mp3": [
+   15744,
+   "a998d7f634dd137e073f2ceaed43292f709eb1cf1f5f3565bb078c5ccb88a360"
+  ],
+  "snd/giant_in.mp3": [
+   30528,
+   "9f1e6cd098da824b1b1bf4a534e35711e61b180627b88774d1d4dd22d1879c73"
+  ],
+  "snd/giant_out.mp3": [
+   27456,
+   "741575d81a99093443003c1ffca733b2b26e5e740c16165fa6f0ee1af48ae95b"
+  ],
+  "snd/giant_purr.mp3": [
+   31872,
+   "5ca2b78cf91c15dea5039301fdae6c0dd5d70ffe0be6db8aee890ab1cbdb7d6e"
+  ],
+  "snd/glass_tap.mp3": [
+   6144,
+   "d022b3c9224bce6f3b5420014df8fd3c7cce0e85ce9a65b07fbfab91708a05eb"
+  ],
   "snd/grind.mp3": [
    24000,
    "4d9981694e54d486020589c833722a11a85d3e2eb93e81412fd14a4c19885825"
@@ -311,6 +419,10 @@
   "snd/groan.mp3": [
    25344,
    "42058978ece5d913a135bc81df8d9ca1e33f5d9d256d099d69b310cdd351f0c3"
+  ],
+  "snd/ground_alarm.mp3": [
+   4608,
+   "cf35b262ba9d60068960267fa3f979d27056a693c2442c1e0f8f4b5c542ddf50"
   ],
   "snd/gulp.mp3": [
    4608,
@@ -347,6 +459,10 @@
   "snd/hush.mp3": [
    23616,
    "cb6a4151c3a42c5c0b31d7ad434beac59bd403fab40656c6674d4bc5d72ea530"
+  ],
+  "snd/ice.mp3": [
+   2688,
+   "6ccdf2ee0794658db7d10e188e1adc94c31add829898a43707ea58e03a02502b"
   ],
   "snd/ice_b.mp3": [
    43200,
@@ -424,13 +540,25 @@
    73920,
    "708c34721cd347d8ca65f9c4fd7a99b34b0212511c480650f870d972a12acbba"
   ],
+  "snd/loop_buffet.mp3": [
+   57984,
+   "2a250b8d93ed484ee5fdd1b41a728737513b8ce34009351d8e76afe8315b234b"
+  ],
   "snd/loop_burn.mp3": [
    57984,
    "55ae5f745a1168af1ad1d1caeda4437f6dd8f67d63518234f5c9603aa971a8f7"
   ],
+  "snd/loop_crackle.mp3": [
+   57984,
+   "828ec9b10319c6c4d2fd3cade5344b18043c14f9090e0a758772b80f9963eb76"
+  ],
   "snd/loop_downpour.mp3": [
    129463,
    "e17d0772c4b330033c884432163d7a601315597734f690baac2346f1eac00675"
+  ],
+  "snd/loop_dreamglass.mp3": [
+   73920,
+   "21e3aab51b81a3d53aef7c6a22cd503973ccf8ae1ac0d3f2679d6d7c7d71daab"
   ],
   "snd/loop_engine.mp3": [
    73920,
@@ -451,6 +579,10 @@
   "snd/loop_leaves.mp3": [
    129463,
    "5c226431f30784c60a7006289d62a7ba76c9f80f095a2b19176a5b8c21d3098b"
+  ],
+  "snd/loop_pack.mp3": [
+   73920,
+   "6cb07a654ccc8388c5699dd3c6f0a2309061ca13e06ab99c30563125d4dd9f1c"
   ],
   "snd/loop_rain.mp3": [
    129463,
@@ -475,6 +607,18 @@
   "snd/loop_sea.mp3": [
    157257,
    "887fcb67e00eb9efa08d840d5ceef72516c63bcf3026c4baa1af74656b7c0ddb"
+  ],
+  "snd/loop_shiphum.mp3": [
+   57984,
+   "ed0b86645d175df147288c739f132602cd2c6e24326e74687c1d1c93f2c115c9"
+  ],
+  "snd/loop_static.mp3": [
+   57984,
+   "1a323e673824285b6cb214366252d2f2d5bcacd6c2fa87ae4f240fbd1f5cba66"
+  ],
+  "snd/loop_turbine.mp3": [
+   89856,
+   "fe10bdfad9ff14e6b52be934603d197c3a349f8acb8b1fb8ab556bf21a8b2dbc"
   ],
   "snd/loop_under.mp3": [
    73920,
@@ -520,6 +664,46 @@
    12672,
    "15747232666d633db247c603bc939e01324b5a67b21a6ca3de58431f9d8b577d"
   ],
+  "snd/note_bell.mp3": [
+   50304,
+   "fedf4052889c7ac96fa0d355b3955be8c51043913355c34fefcc3bd1045933e6"
+  ],
+  "snd/note_box.mp3": [
+   21120,
+   "648b979dec0f60bee46b3a567a9d0fb2ab57a6cb7dbd67b677c6fb168e3e733b"
+  ],
+  "snd/note_buzz.mp3": [
+   25344,
+   "f7028161c7b387260603286440faed8823970794757c036600d7d58047f04962"
+  ],
+  "snd/note_glass.mp3": [
+   13632,
+   "04efabecf241b405db10c76f5a8cbe6ac1fc4485aa58cac066247bff337bcb5e"
+  ],
+  "snd/note_harp.mp3": [
+   28608,
+   "7b3c27006ea565d62d1509d5326e867101a9d054eaaadd113ad29b9f6bcf23dd"
+  ],
+  "snd/note_pad.mp3": [
+   52416,
+   "672ff4ad1eb05e1b8e9301d9d3d32202e8e46a565d36a87556282a6e4de80c77"
+  ],
+  "snd/note_soft.mp3": [
+   23232,
+   "b3d60820a1b7eaa926a55be9bc02b582bd4691f2ee1505acc7ade87def5e350f"
+  ],
+  "snd/note_square.mp3": [
+   17472,
+   "f86225107d60ab65e01049290a148f45ed9eec3b294ab9fae01f2d13720c98c8"
+  ],
+  "snd/note_wood.mp3": [
+   17088,
+   "ec74d2681f078690ebb311c7f1f5b37a438f2d897df4ca15e1b5c3fca6f916e4"
+  ],
+  "snd/note_wood_low.mp3": [
+   23808,
+   "9ed56db9e7bae85cbc9d04ef53a593e68974863852421cd1eb963403bc8367eb"
+  ],
   "snd/ok.mp3": [
    10752,
    "eeec907cd8d3e5ec52247d939c5cb12a972b2e39e3f5b567678978b4f3882baf"
@@ -564,6 +748,10 @@
    6720,
    "f2b3008f46571bae2975713e7305f4e9d81402432f2eccda224cc08786ca0d1d"
   ],
+  "snd/pod_land.mp3": [
+   6144,
+   "7c6b88eaab751fee1453405de569b40ffc7ba977c0f134193e0f3fab5b6b43fc"
+  ],
   "snd/pop.mp3": [
    3456,
    "ea116b26ab40d6f16396cd825ba45fc2496338dc92124f463c446613b2a08b20"
@@ -607,6 +795,10 @@
   "snd/ray.mp3": [
    16320,
    "367c7c0b84e0ae4cb206e6990f88811ce998c09f2c4dc240d4ce5b6dad2f3f94"
+  ],
+  "snd/rewind.mp3": [
+   14208,
+   "aa458bbb307e6b49741dc7c5ede7a4fa9f81dac73775cdd032e4152a694f01a3"
   ],
   "snd/rift.mp3": [
    30336,
@@ -700,6 +892,22 @@
    16128,
    "ea50c37d12037283d9f7126894185ff05ccad70eac02778cf01273ad6e48c373"
   ],
+  "snd/skin_drum.mp3": [
+   9024,
+   "4155a10bcc4ba895ec774242cf866296983fd3b7a0107bcb989ee335dc166042"
+  ],
+  "snd/slam.mp3": [
+   52800,
+   "5d58a5ca6f715a4184dca7f932c96be24da54db699e3ec6acb87bdcf6647463f"
+  ],
+  "snd/slam_rain.mp3": [
+   41280,
+   "2bf15a226304f2bb1721c7780c96b1f43a35307ca98ca21db784c047f530106f"
+  ],
+  "snd/sleepy_yawn.mp3": [
+   23040,
+   "6cdbb812c6b4ba7d92f21c6fee931b108c9a8e447087916fd279e62e7e130440"
+  ],
   "snd/slope.mp3": [
    14784,
    "a7aea6e4a3d9419f63b5769494943fed9f98a5a5e9875da33745fdff45377587"
@@ -755,6 +963,10 @@
   "snd/stamp.mp3": [
    11328,
    "66d4d710c5c815bf18c35948bcaec1bfd92bcd0fe00574c18b5eb4961d6fbe4c"
+  ],
+  "snd/static_puff.mp3": [
+   8448,
+   "1a5d30e67e88b32b43216d259e3badaf623f2d165103d59c67c684d79529236f"
   ],
   "snd/steam.mp3": [
    21312,
@@ -828,6 +1040,22 @@
    28608,
    "aa849c590289414f1ff0fa169e2e5e832d200d578b30e831dd466f1bb68f01e5"
   ],
+  "snd/syl_a.mp3": [
+   16512,
+   "b4ef1fef93ae3943960b48a5a117f3d243cb3d304f187dffb649200c9de6b81d"
+  ],
+  "snd/syl_b.mp3": [
+   14400,
+   "a9a5d0d398fafde56ab61a9292039783d131ec85aad8d000bd8c8d793df9c24f"
+  ],
+  "snd/syl_c.mp3": [
+   15360,
+   "3d5f7140a6ee5bb97dbe6fbd8d70618d51add3a2c571a0106632253a69ccd80f"
+  ],
+  "snd/syl_d.mp3": [
+   17664,
+   "d7236a8d27440084d3d9d35f55e2f39779a31a4596bb739412352f1bbcd72e25"
+  ],
   "snd/table.mp3": [
    24000,
    "f3b95cf43dda9c7d0228795b2f2f025611dc1ebf420938eb3d0e4c56de0abda5"
@@ -868,6 +1096,10 @@
    19392,
    "1bf5b54c067fec40983a4f5a5d506c6c1d984d8188b24f03873981ddcf55fe00"
   ],
+  "snd/time_stop.mp3": [
+   24000,
+   "e575c01fb514c3ec3c5a67c07a09fa8773959069576057109b1d88c1b06690b9"
+  ],
   "snd/tok_glass.mp3": [
    10368,
    "0572a8034b1823ae909b543d3703965709ff9e5dd27abb3b414ba09f26b5dc5c"
@@ -883,6 +1115,22 @@
   "snd/toss.mp3": [
    4608,
    "690bc54684d58202e0364abf217264ebeb4497309b633233d58995c44ae83460"
+  ],
+  "snd/turn_in.mp3": [
+   10368,
+   "daeb15bef7be3ecd6f43ae26b8bc1e39441a0bb9bf9c48a786cb205f27c8c106"
+  ],
+  "snd/turn_out.mp3": [
+   12672,
+   "a1858cbc03d39ee5e405e10a414efc4d24f03c0f818677385dc3045c9e5e6abd"
+  ],
+  "snd/unfall.mp3": [
+   8448,
+   "f9bfa208ecc2021e3dc507c8fd80d77083077c97adc32be8ea36b5c8daf9a5f7"
+  ],
+  "snd/unfall_back.mp3": [
+   5376,
+   "fcaa6dcb8f0b725553d192ef76af6c884f12241a84db60e4e64f83cb66333d8e"
   ],
   "snd/vac.mp3": [
    36864,
@@ -919,6 +1167,10 @@
   "snd/word.mp3": [
    15360,
    "db596a77d166d97dafaa64709cd87f047167a404192b1de8961d996a443e4a3e"
+  ],
+  "snd/wrong.mp3": [
+   16320,
+   "ca8cb43e82b22373a1112055011b233ebe9bf90df2a4733f0729b643e1ff7b9a"
   ],
   "snd/yawn.mp3": [
    20544,
