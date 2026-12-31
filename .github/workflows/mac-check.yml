@@ -17,6 +17,7 @@ jobs:
       matrix:
         include:
           - { chip: apple, os: macos-26 }
+          - { chip: intel, os: macos-26-intel }
     defaults: { run: { shell: bash } }
     steps:
       - name: Get the public game files
@@ -29,9 +30,8 @@ jobs:
           {"name":"farlume-check","productName":"FarlumeCheck","version":"1.0.0","main":"main.cjs"}
           X
           cat > app/main.cjs <<'X'
-          try { require('fs').writeFileSync(process.env.CHECK_OUT + '/js.txt', 'main began'); } catch (e) {}
           const { app, BrowserWindow, protocol, systemPreferences } = require('electron'), fs = require('fs'), path = require('path'), G = path.join(__dirname, 'game'), O = process.env.CHECK_OUT, t0 = Date.now(), log = (...a) => fs.appendFileSync(O + '/log.txt', ((Date.now() - t0) / 1000 | 0) + 's ' + a.join(' ') + '\n');
-          app.setPath('userData', O + '/../data'); app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('force_high_performance_gpu');
+          app.setPath('userData', path.resolve(O, '../data')); fs.mkdirSync(path.resolve(O, '../data'), { recursive: true }); app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('force_high_performance_gpu');
           app.commandLine.appendSwitch('host-resolver-rules', 'MAP *.workers.dev 127.0.0.1');
           protocol.registerSchemesAsPrivileged([{ scheme: 'farlume', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
           const T = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.json': 'application/json' };
@@ -51,17 +51,27 @@ jobs:
           cat > b/pack.mjs <<'X'
           import { packager } from '@electron/packager'; import { makeUniversalApp } from '@electron/universal'; import { flipFuses, FuseVersion, FuseV1Options as F } from '@electron/fuses'; import fs from 'fs';
           const R = process.cwd() + '/..', one = {}; const own = process.platform, as = v => Object.defineProperty(process, 'platform', { value: v }); as('linux'); /* pack as on Linux, where the real one is made: nothing is signed before the end */ for (const arch of ['arm64', 'x64']) { const [d] = await packager({ dir: R + '/app', out: R + '/p-' + arch, name: 'FarlumeCheck', platform: 'darwin', arch, electronVersion: '45.8.2', electronZipDir: R + '/z', asar: true, prune: false, quiet: true, appBundleId: 'farlume.check', extendInfo: { NSMicrophoneUsageDescription: 'check', CFBundleDocumentTypes: [{ CFBundleTypeName: 'Farlume traveller', CFBundleTypeRole: 'Editor', CFBundleTypeExtensions: ['farlume'] }] },
-            afterExtract: process.env.NOLEAN ? [] : [async ({ buildPath }) => { const q = buildPath + '/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources'; for (const f of fs.readdirSync(q)) if (f.endsWith('.lproj') && f !== 'en.lproj') fs.rmSync(q + '/' + f, { recursive: true }); }] });
-            one[arch] = d + '/FarlumeCheck.app'; if (!process.env.NOFUSE) await flipFuses(one[arch], { version: FuseVersion.V1, [F.RunAsNode]: false, [F.EnableNodeOptionsEnvironmentVariable]: false, [F.EnableNodeCliInspectArguments]: false, [F.OnlyLoadAppFromAsar]: true }); }
+            afterExtract: [async ({ buildPath }) => { const q = buildPath + '/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources'; for (const f of fs.readdirSync(q)) if (f.endsWith('.lproj') && f !== 'en.lproj') fs.rmSync(q + '/' + f, { recursive: true }); }] });
+            one[arch] = d + '/FarlumeCheck.app'; await flipFuses(one[arch], { version: FuseVersion.V1, [F.RunAsNode]: false, [F.EnableNodeOptionsEnvironmentVariable]: false, [F.EnableNodeCliInspectArguments]: false, [F.OnlyLoadAppFromAsar]: true }); }
           as(own); await makeUniversalApp({ x64AppPath: one.x64, arm64AppPath: one.arm64, outAppPath: R + '/u/FarlumeCheck.app' });
           X
-          cp b/pack.mjs b/one.mjs; sed -i '' 's/as(own); await makeUniversalApp.*//' b/one.mjs
-          pk() { rm -rf p-arm64 p-x64; (cd b && env $2 node one.mjs); mkdir -p v; mv p-arm64/*/FarlumeCheck.app "v/$1.app"; codesign --force --deep -s - "v/$1.app" 2> /dev/null; }
-          pk all A=1; pk nofuse NOFUSE=1; pk nolean NOLEAN=1; pk neither "NOFUSE=1 NOLEAN=1"
-          sed -i '' "s#O + '/../data'#path.resolve(O, '../data-' + path.basename(O))#" app/main.cjs; grep -c data- app/main.cjs; pk path A=1
-          unzip -q z/electron-v45.8.2-darwin-arm64.zip -d stock
-          try() { mkdir -p "try/$1"; CHECK_OUT="$PWD/try/$1" "$2" $3 > "try/$1/stdout.txt" 2>&1 & local p=$!; sleep 7; if kill -0 $p 2> /dev/null; then echo "== $1 runs"; kill $p; else echo "== $1 ended"; fi; head -c 800 "try/$1/stdout.txt"; cat "try/$1/js.txt" "try/$1/log.txt" 2> /dev/null || true; }
-          echo '== real'; for n in all nofuse nolean neither path; do try $n v/$n.app/Contents/MacOS/FarlumeCheck || true; done; try stock stock/Electron.app/Contents/MacOS/Electron "$PWD/app" || true
+          (cd b && node pack.mjs); ./rcodesign sign u/FarlumeCheck.app 2> /dev/null
+          (cd u && zip -qry ../c.zip FarlumeCheck.app); mkdir r; ditto -x -k c.zip r
+      - name: Signature
+        run: |
+          codesign --verify --deep --strict --verbose=2 r/FarlumeCheck.app 2>&1 | tail -4
+          xattr -w com.apple.quarantine "0081;00000000;Safari;" r/FarlumeCheck.app; spctl --assess --type execute -vv r/FarlumeCheck.app || true; xattr -d com.apple.quarantine r/FarlumeCheck.app
+          lipo -archs r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck
+      - name: Play
+        run: |
+          export CHECK_FULL=1 CHECK_OUT="$PWD/out"; r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck > out/stdout.txt 2>&1 & pid=$!
+          for i in $(seq 240); do sleep 1; grep -q PICTURE out/log.txt 2> /dev/null && break; kill -0 $pid 2> /dev/null || break; done
+          screencapture -x out/screen.png || true; echo x > t.farlume; open -a "$PWD/r/FarlumeCheck.app" t.farlume || true; sleep 3
+          osascript -e 'with timeout of 20 seconds' -e 'tell application id "farlume.check" to quit' -e 'end timeout' || true
+          for i in $(seq 20); do kill -0 $pid 2> /dev/null || break; sleep 1; done
+          cat out/log.txt || true; tail -15 out/stdout.txt; if kill -0 $pid 2> /dev/null; then echo '::error::does not quit'; kill -9 $pid; exit 1; fi
+          for f in page screen; do [ -f out/$f.png ] && sips -Z 900 -s format jpeg -s formatOptions 55 out/$f.png --out $f.jpg > /dev/null && { echo "PIC $f"; base64 -i $f.jpg | fold -w 200; echo "END $f"; }; done
+          grep -q TITLE out/log.txt && grep -q closed out/log.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
         with: { name: 'mac-${{ matrix.chip }}', path: out, retention-days: 7 }
