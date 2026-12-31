@@ -1,0 +1,76 @@
+# Builds a small stand-in app for Mac the same way the real one is built (both chips in one, signed ad hoc),
+# plays the public game files in it on real Macs, and looks whether the first screen comes up and whether it quits.
+name: Mac check
+on:
+  push:
+    branches: ['claude/project-thread-4dypsw']
+    paths: ['.github/workflows/mac-check.yml']
+permissions:
+  contents: read
+jobs:
+  mac:
+    name: ${{ matrix.chip }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { chip: apple, os: macos-26 }
+          - { chip: intel, os: macos-26-intel }
+    defaults: { run: { shell: bash } }
+    steps:
+      - name: Get the public game files
+        run: |
+          curl -fsSL --retry 4 "https://codeload.github.com/wakefield-coolbean/farlume/tar.gz/refs/heads/main" | tar xz
+          mkdir -p out app b; cp -R farlume-main/game app/game; sw_vers; uname -m
+      - name: Build
+        run: |
+          cat > app/package.json <<'X'
+          {"name":"farlume-check","productName":"FarlumeCheck","version":"1.0.0","main":"main.cjs"}
+          X
+          cat > app/main.cjs <<'X'
+          const { app, BrowserWindow, protocol, systemPreferences } = require('electron'), fs = require('fs'), path = require('path'), G = path.join(__dirname, 'game'), O = process.env.CHECK_OUT, t0 = Date.now(), log = (...a) => fs.appendFileSync(O + '/log.txt', ((Date.now() - t0) / 1000 | 0) + 's ' + a.join(' ') + '\n');
+          app.setPath('userData', O + '/../data'); app.commandLine.appendSwitch('ignore-gpu-blocklist'); app.commandLine.appendSwitch('force_high_performance_gpu');
+          app.commandLine.appendSwitch('host-resolver-rules', 'MAP *.workers.dev 127.0.0.1');
+          protocol.registerSchemesAsPrivileged([{ scheme: 'farlume', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+          const T = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.json': 'application/json' };
+          app.on('open-file', (e, f) => { e.preventDefault(); log('open-file', path.basename(f)); });
+          app.whenReady().then(async () => { log('ready', process.arch, process.getSystemVersion(), 'microphone:', systemPreferences.getMediaAccessStatus('microphone'));
+            protocol.handle('farlume', async q => { const p = decodeURIComponent(new URL(q.url).pathname), f = path.join(G, p === '/' ? 'index.html' : p); try { return new Response(await fs.promises.readFile(f), { headers: { 'content-type': T[path.extname(f)] || 'application/octet-stream' } }); } catch (e) { return new Response('', { status: 404 }); } });
+            const w = new BrowserWindow({ width: 1280, height: 760, show: false, backgroundColor: '#1d1322' }); w.once('ready-to-show', () => { w.show(); if (process.env.CHECK_FULL) w.setFullScreen(true); });
+            w.on('enter-full-screen', () => log('full screen')); w.webContents.on('render-process-gone', (e, d) => log('GONE', d.reason)); app.on('child-process-gone', (e, d) => log('child gone', d.type, d.reason));
+            w.on('close', async e => { if (w.over) return; e.preventDefault(); w.over = true; await new Promise(r => setTimeout(r, 500)); log('closed'); w.destroy(); });
+            w.loadURL('farlume://game/'); for (;;) { await new Promise(r => setTimeout(r, 1000)); const s = await w.webContents.executeJavaScript('window.FARLUME_READY ? (document.querySelector("#chip")||{}).textContent || "yes" : ""').catch(() => ''); if (s) { log('TITLE', s); break; } }
+            await new Promise(r => setTimeout(r, 5000)); fs.writeFileSync(O + '/page.png', (await w.webContents.capturePage()).toPNG()); log('PICTURE'); });
+          app.on('window-all-closed', () => app.quit());
+          X
+          V=45.8.2; mkdir z; for a in arm64 x64; do curl -fsSL --retry 4 -o z/electron-v$V-darwin-$a.zip https://github.com/electron/electron/releases/download/v$V/electron-v$V-darwin-$a.zip; done
+          curl -fsSL https://github.com/indygreg/apple-platform-rs/releases/download/apple-codesign%2F0.29.0/apple-codesign-0.29.0-macos-universal.tar.gz | tar xz; mv apple-codesign*/rcodesign .
+          (cd b && npm init -y > /dev/null && npm i --silent @electron/packager @electron/universal @electron/fuses)
+          cat > b/pack.mjs <<'X'
+          import { packager } from '@electron/packager'; import { makeUniversalApp } from '@electron/universal'; import { flipFuses, FuseVersion, FuseV1Options as F } from '@electron/fuses'; import fs from 'fs';
+          const R = process.cwd() + '/..', one = {}; for (const arch of ['arm64', 'x64']) { const [d] = await packager({ dir: R + '/app', out: R + '/p-' + arch, name: 'FarlumeCheck', platform: 'darwin', arch, electronVersion: '45.8.2', electronZipDir: R + '/z', asar: true, prune: false, quiet: true, appBundleId: 'farlume.check', extendInfo: { NSMicrophoneUsageDescription: 'check', CFBundleDocumentTypes: [{ CFBundleTypeName: 'Farlume traveller', CFBundleTypeRole: 'Editor', CFBundleTypeExtensions: ['farlume'] }] },
+            afterExtract: [async ({ buildPath }) => { const q = buildPath + '/Electron.app/Contents/Frameworks/Electron Framework.framework/Versions/A/Resources'; for (const f of fs.readdirSync(q)) if (f.endsWith('.lproj') && f !== 'en.lproj') fs.rmSync(q + '/' + f, { recursive: true }); }] });
+            one[arch] = d + '/FarlumeCheck.app'; await flipFuses(one[arch], { version: FuseVersion.V1, [F.RunAsNode]: false, [F.EnableNodeOptionsEnvironmentVariable]: false, [F.EnableNodeCliInspectArguments]: false, [F.OnlyLoadAppFromAsar]: true }); }
+          await makeUniversalApp({ x64AppPath: one.x64, arm64AppPath: one.arm64, outAppPath: R + '/u/FarlumeCheck.app' });
+          X
+          (cd b && node pack.mjs); ./rcodesign sign u/FarlumeCheck.app 2> /dev/null
+          (cd u && zip -qry ../c.zip FarlumeCheck.app); mkdir r; ditto -x -k c.zip r
+      - name: Signature
+        run: |
+          codesign --verify --deep --strict --verbose=2 r/FarlumeCheck.app 2>&1 | tail -4
+          xattr -w com.apple.quarantine "0081;00000000;Safari;" r/FarlumeCheck.app; spctl --assess --type execute -vv r/FarlumeCheck.app || true; xattr -d com.apple.quarantine r/FarlumeCheck.app
+          lipo -archs r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck
+      - name: Play
+        run: |
+          export CHECK_FULL=1 CHECK_OUT="$PWD/out"; r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck > out/stdout.txt 2>&1 & pid=$!
+          for i in $(seq 240); do sleep 1; grep -q PICTURE out/log.txt 2> /dev/null && break; kill -0 $pid 2> /dev/null || break; done
+          screencapture -x out/screen.png || true; echo x > t.farlume; open -a "$PWD/r/FarlumeCheck.app" t.farlume || true; sleep 3
+          osascript -e 'with timeout of 20 seconds' -e 'tell application id "farlume.check" to quit' -e 'end timeout' || true
+          for i in $(seq 20); do kill -0 $pid 2> /dev/null || break; sleep 1; done
+          cat out/log.txt; tail -15 out/stdout.txt; if kill -0 $pid 2> /dev/null; then echo '::error::does not quit'; kill -9 $pid; exit 1; fi
+          grep -q TITLE out/log.txt && grep -q closed out/log.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with: { name: 'mac-${{ matrix.chip }}', path: out, retention-days: 7 }
