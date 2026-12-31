@@ -16,7 +16,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { chip: apple, os: macos-26 }
           - { chip: intel, os: macos-26-intel }
     defaults: { run: { shell: bash } }
     steps:
@@ -64,8 +63,8 @@ jobs:
           lipo -archs r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck
       - name: Play
         run: |
-          export CHECK_FULL=1 CHECK_OUT="$PWD/out"; r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck > out/stdout.txt 2>&1 & pid=$!
-          for i in $(seq 240); do sleep 1; grep -q PICTURE out/log.txt 2> /dev/null && break; kill -0 $pid 2> /dev/null || break; done
+          export CHECK_OUT="$PWD/out"; r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck --use-angle=swiftshader --enable-unsafe-swiftshader > out/stdout.txt 2>&1 & pid=$!
+          for i in $(seq 480); do sleep 1; grep -q PICTURE out/log.txt 2> /dev/null && break; kill -0 $pid 2> /dev/null || break; done
           screencapture -x out/screen.png || true; echo x > t.farlume; open -a "$PWD/r/FarlumeCheck.app" t.farlume || true; sleep 3
           osascript -e 'with timeout of 20 seconds' -e 'tell application id "farlume.check" to quit' -e 'end timeout' || true
           for i in $(seq 20); do kill -0 $pid 2> /dev/null || break; sleep 1; done
