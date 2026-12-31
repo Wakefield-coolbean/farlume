@@ -62,6 +62,15 @@ jobs:
           codesign --verify --deep --strict --verbose=2 r/FarlumeCheck.app 2>&1 | tail -4
           xattr -w com.apple.quarantine "0081;00000000;Safari;" r/FarlumeCheck.app; spctl --assess --type execute -vv r/FarlumeCheck.app || true; xattr -d com.apple.quarantine r/FarlumeCheck.app
           lipo -archs r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck
+      - name: Which kinds start
+        run: |
+          try() { mkdir -p "try/$1"; CHECK_OUT="$PWD/try/$1" "$2/Contents/MacOS/FarlumeCheck" > "try/$1/stdout.txt" 2>&1 & local p=$!; sleep 9; if kill -0 $p 2> /dev/null; then echo "== $1 runs"; kill $p; else echo "== $1 ended"; fi; head -c 1500 "try/$1/stdout.txt"; cat "try/$1/log.txt" 2> /dev/null || true; }
+          try real r/FarlumeCheck.app || true
+          A=$([ "$(uname -m)" = arm64 ] && echo arm64 || echo x64); S=$(ls -d p-$A/*/FarlumeCheck.app)
+          ditto "$S" one.app; ./rcodesign sign one.app 2> /dev/null; try one-chip-rcodesign one.app || true
+          ditto "$S" own.app; codesign --force --deep -s - own.app 2> /dev/null; try one-chip-codesign own.app || true
+          ditto r/FarlumeCheck.app two.app; codesign --force --deep -s - two.app 2> /dev/null; try both-chips-codesign two.app || true
+          sleep 4; f=$(ls ~/Library/Logs/DiagnosticReports/FarlumeCheck* 2> /dev/null | head -1); if [ -n "$f" ]; then tail -n +2 "$f" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("exception"), d.get("termination"), d.get("asi")); t=[x for x in d["threads"] if x.get("triggered")][0]; print([(f.get("symbol"), d["usedImages"][f["imageIndex"]].get("name")) for f in t["frames"][:25]])'; fi
       - name: Play
         run: |
           export CHECK_FULL=1 CHECK_OUT="$PWD/out"; r/FarlumeCheck.app/Contents/MacOS/FarlumeCheck > out/stdout.txt 2>&1 & pid=$!
@@ -69,7 +78,8 @@ jobs:
           screencapture -x out/screen.png || true; echo x > t.farlume; open -a "$PWD/r/FarlumeCheck.app" t.farlume || true; sleep 3
           osascript -e 'with timeout of 20 seconds' -e 'tell application id "farlume.check" to quit' -e 'end timeout' || true
           for i in $(seq 20); do kill -0 $pid 2> /dev/null || break; sleep 1; done
-          cat out/log.txt; tail -15 out/stdout.txt; if kill -0 $pid 2> /dev/null; then echo '::error::does not quit'; kill -9 $pid; exit 1; fi
+          cat out/log.txt || true; tail -15 out/stdout.txt; if kill -0 $pid 2> /dev/null; then echo '::error::does not quit'; kill -9 $pid; exit 1; fi
+          for f in page screen; do [ -f out/$f.png ] && sips -Z 900 -s format jpeg -s formatOptions 55 out/$f.png --out $f.jpg > /dev/null && { echo "PIC $f"; base64 -i $f.jpg | fold -w 200; echo "END $f"; }; done
           grep -q TITLE out/log.txt && grep -q closed out/log.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() }}
