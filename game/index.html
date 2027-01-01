@@ -243,7 +243,7 @@ body.small #map h1{font-size:24px;left:16px;top:12px}body.small #maphelp{display
 {const k='farlume.start';let n=0;try{n=+localStorage.getItem(k)||0;localStorage.setItem(k,n+1)}catch(e){}window.__careful=n;window.__started=()=>{try{localStorage.removeItem(k)}catch(e){}};setTimeout(()=>{const l=document.getElementById('load');if(!l||window.FARLUME_READY||n)return;const b=document.createElement('button');b.textContent='Taking too long? Start with the lightest picture';b.onclick=()=>location.reload();l.append(b)},30000)}
 {const fail=m=>{const e=document.getElementById('lerr');if(e&&!window.FARLUME_READY)e.textContent=m};addEventListener('error',e=>fail('The game could not start: '+(e.message||'a file did not load')+'. It needs WebGL 2 in an up-to-date browser.'));addEventListener('unhandledrejection',e=>fail('The game could not start: '+(e.reason&&e.reason.message||e.reason)))}
 </script>
-<script>self.FARLUME_BUILD=1798759838</script>
+<script>self.FARLUME_BUILD=1798763241</script>
 <script src="play/p2p.js"></script>
 <script src="play/world.js"></script>
 <script type="module" src="play/game.js"></script>
